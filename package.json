@@ -1,0 +1,38 @@
+{
+  "name": "shadow-arena",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Privacy-first mobile browser multiplayer 3D laser-tag game",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:web": "npm --workspace=@shadow-arena/web run dev",
+    "dev:signaling": "npm --workspace=@shadow-arena/signaling run dev",
+    "build": "npm run build:shared && npm run build:web && npm run build:signaling",
+    "build:shared": "npm --workspace=@shadow-arena/shared run build",
+    "build:web": "npm --workspace=@shadow-arena/web run build",
+    "build:signaling": "npm --workspace=@shadow-arena/signaling run build",
+    "typecheck": "npm --workspace=@shadow-arena/shared run typecheck && npm --workspace=@shadow-arena/web run typecheck && npm --workspace=@shadow-arena/signaling run typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "test": "npm --workspace=@shadow-arena/shared run test && npm --workspace=@shadow-arena/signaling run test && npm --workspace=@shadow-arena/web run test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/node": "^22.13.9",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^17.15.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^5.1.2"
+  }
+}
